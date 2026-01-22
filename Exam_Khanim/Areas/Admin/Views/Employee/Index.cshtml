@@ -1,0 +1,39 @@
+﻿@model List<EmployeeGetVM>
+
+<div class="container">
+    <div class="row">
+        <div class="row">
+            <a asp-action="Create" asp-controller="Employee" class="btn btn-secondary">Create Employee</a>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Branch</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var employee in Model)
+                {
+                    <tr>
+                        <th scope="row">@employee.Id</th>
+                        <td>@employee.Name</td>
+                        <td>@employee.BranchName</td>
+                        <td>
+                            <img src="~/assets/images/@employee.ImageUrl" width="40" height="40" />    
+                        </td>
+                        <td>
+                            <a asp-action="Update" asp-controller="Employee" asp-route-id="@employee.Id" class="btn btn-warning">Update</a>
+                            <a asp-action="Delete" asp-route-id="@employee.Id" class="btn btn-danger">Delete</a>
+                        </td>
+                    </tr>
+
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>

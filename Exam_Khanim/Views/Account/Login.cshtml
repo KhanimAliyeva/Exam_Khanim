@@ -1,0 +1,45 @@
+﻿@model LoginVM
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<div class="container">
+	<div asp-validation-summary="All"></div>
+	<form method="post">
+		<div class="form-group">
+			<label asp-for="Email">Email address</label>
+			<input type="email" class="form-control" asp-for="Email" aria-describedby="emailHelp" placeholder="Enter email">
+			<small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+			<span asp-validation-for="Email"></span>
+		</div>
+		<div class="form-group">
+			<label asp-for="Password" >Password</label>
+			<input type="password" class="form-control" asp-for="Password" placeholder="Password">
+			<span asp-validation-for="Password"></span>
+
+		</div>
+		<div class="form-check">
+			<input type="checkbox" class="form-check-input" asp-for="IsRemembered" >
+			<label class="form-check-label" asp-for="IsRemembered">Remember me</label>
+		</div>
+		<button type="submit" class="btn btn-primary">Login</button>
+	</form>
+</div>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />

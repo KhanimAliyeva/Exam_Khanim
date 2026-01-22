@@ -1,0 +1,28 @@
+﻿@model EmployeeCreateVM
+
+<div class="container">
+	<div class="row">
+		<div asp-validation-summary="ModelOnly"></div>
+		<form method="post" enctype="multipart/form-data">
+
+			<div class="form-group">
+				<label asp-for="Name"></label>
+				<input type="text" class="form-control" asp-for="Name" placeholder="Name">
+				<span asp-validation-for="Name"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="ImageFile"></label>
+				<input type="file" class="form-control" asp-for="ImageFile">
+				<span asp-validation-for="ImageFile"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="BranchId"></label>
+				<select asp-for="BranchId" asp-items="@ViewBag.Branches"></select>
+				<span asp-validation-for="BranchId"></span>
+			</div>
+
+			<button type="submit" class="btn btn-primary">Create</button>
+		</form>
+
+	</div>
+</div>
